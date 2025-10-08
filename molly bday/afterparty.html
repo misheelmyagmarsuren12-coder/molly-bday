@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Molly's Afterparty 🎉</title>
+  <link rel="stylesheet" href="afterparty.css">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <h1>MOLLY BIRTHDAY 🎉</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="museum.html">Museum</a></li>
+        <li><a href="simulator.html">Simulator</a></li>
+        <li><a href="letters.html">Letters</a></li>
+        <li><a href="afterparty.html">Afterparty</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- AFTERPARTY SECTION -->
+  <section class="afterparty">
+    <h2>🎉 Afterparty Time! 🎉</h2>
+    <div class="molly-section">
+      <img src="images/molly.jpg" alt="Molly" class="molly-pic">
+      <p>Let’s celebrate the ICON herself 😍</p>
+    </div>
+
+    <div class="party-buttons">
+      <button onclick="showMessage()">🎂 Compliment Molly</button>
+      <button onclick="playCheer()">🎉 Cheer!</button>
+      <button onclick="throwConfetti()">💖 Confetti!</button>
+    </div>
+
+    <div class="message-box" id="messageBox"></div>
+  </section>
+
+  <!-- You’ll replace these with your actual sound file paths -->
+  <audio id="cheerSound" src="sounds/cheer.mp3"></audio>
+
+  <script>
+    const messages = [
+      "Molly baddiest bitch ever 😍",
+      "Molly is ICONICC! 💖",
+      "I swear, my clothes were js on 🥰",
+      "HOLYMOLY DUDE! 🎂",
+      "BEAUTIFUL girl <33",
+      "GummyYummy 🍬",
+      "Gorgeous!! 💅"
+    ];
+
+    function showMessage() {
+      const box = document.getElementById("messageBox");
+      const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+      box.textContent = randomMsg;
+      box.classList.add("show");
+      setTimeout(() => {
+        box.classList.remove("show");
+      }, 2000);
+    }
+
+    function playCheer() {
+      const cheer = document.getElementById("cheerSound");
+      cheer.play();
+    }
+
+    function throwConfetti() {
+      for (let i = 0; i < 20; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * 100 + "%";
+        confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 70%)`;
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 2000);
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffe0f7, #fff5fa);
+  overflow-x: hidden;
+}
+
+/* HEADER */
+header {
+  background: linear-gradient(90deg, #ff9ec3, #ff5fa2);
+  color: white;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+header h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: 2rem;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+nav a:hover {
+  opacity: 0.9;
+  transform: scale(1.1);
+}
+
+/* AFTERPARTY SECTION */
+.afterparty {
+  text-align: center;
+  padding: 80px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.afterparty h2 {
+  font-family: 'Pacifico', cursive;
+  color: #ff4f8b;
+  font-size: 3rem;
+  text-shadow: 0 0 10px rgba(255, 79, 139, 0.5);
+}
+
+.molly-section {
+  margin-top: 40px;
+}
+
+.molly-pic {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 5px solid #ff9ec3;
+  box-shadow: 0 8px 20px rgba(255,100,180,0.3);
+}
+
+.party-buttons {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.party-buttons button {
+  background: #ff6fa8;
+  color: white;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 6px 15px rgba(255,100,180,0.3);
+  transition: 0.2s;
+}
+
+.party-buttons button:hover {
+  background: #ff4f8b;
+  transform: scale(1.1);
+}
+
+/* Message box */
+.message-box {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #ff4f8b;
+  margin-top: 40px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.message-box.show {
+  opacity: 1;
+}
+
+/* Confetti animation */
+.confetti {
+  position: fixed;
+  top: -10px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  animation: fall 2s linear forwards;
+  z-index: 1000;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
